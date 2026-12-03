@@ -20,7 +20,7 @@ hollerBack (x:xs) = (toUpper x) : (hollerBack xs)
 Función2: decimalBinario
 Descripción: Toma un entero en decimal y
 regresa una lista de enteros en notación binaria.
-Uso: decimalbinario 10 = [1 , 0 , 1 , 0]
+Uso: decimalBinario 10 = [1 , 0 , 1 , 0]
 -}
 
 decimalBinario :: Int -> [Int]
@@ -42,6 +42,7 @@ replica x 0 = []
 
 -- Caso Recursivo 
 replica x n = x :(replica x (n-1))
+
 
 {-
 Función4: recuperaElemento

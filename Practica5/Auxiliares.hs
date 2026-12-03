@@ -6,7 +6,7 @@ import Data.Char
 FunciónA1: enteroBinario
 Descripción: toma un entero base 10 y lo
 pasa a base 2 (binario).
-Uso: binario 10 = 1010
+Uso: enteroBinario 10 = 1010
 -}
 
 enteroBinario :: Int -> [Int]
@@ -39,7 +39,7 @@ reversaList (x:xs) = (reversaList xs) ++ [x]
 
 {-
 FunciónA3: esPar
-Descripción: Detecta si un número entero es par 
+Descripción: Detecta si un número entero positivo es par 
 Uso: esPar 2 = True
 -}
 
@@ -84,7 +84,7 @@ dividePar x = suma 1 (dividePar (x-2))
 
 {-
 FunciónA6: triplica
-Descripción: multiplica por tres un número positivo
+Descripción: multiplica por tres un número entero positivo
 Uso: triplica 3 = 9
 -}
 
