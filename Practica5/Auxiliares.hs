@@ -37,3 +37,17 @@ reversaList [] = []
 reversaList (x:xs) = (reversaList xs) ++ [x] 
 
 
+{-
+FunciónA3: esPar
+Descripción: Detecta si un número entero es par 
+Uso: esPar 2 = True
+-}
+
+esPar :: Int -> Bool
+
+-- Caso Base
+esPar 0 = True
+esPar 1 = False
+
+-- Caso Recursivo
+esPar x = esPar (x-2)

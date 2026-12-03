@@ -74,3 +74,7 @@ rota xs 0 = xs
 
 -- Caso Recursivo
 rota (x:xs) n = rota(xs ++ [x]) (n-1)
+
+
+
+
