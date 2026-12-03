@@ -57,3 +57,20 @@ recuperaElemento (x:xs) 0 = x
 
 -- Caso Recursivo
 recuperaElemento (x:xs) n =  recuperaElemento xs (n-1)
+
+
+{-
+Función5: rota
+Descripción: Toma una lista y traslada el primer elemento de
+una lista xs al final. Se repite esta acción n veces
+usando la lista resultante en cada paso.
+Uso: rota [1, 2, 3, 4, 5] 2 = [3, 4, 5, 1, 2]
+-}
+
+rota :: [a] -> Int -> [a]
+
+-- Caso Base
+rota xs 0 = xs
+
+-- Caso Recursivo
+rota (x:xs) n = rota(xs ++ [x]) (n-1)
