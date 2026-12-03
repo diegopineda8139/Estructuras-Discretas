@@ -1,4 +1,4 @@
-module Auxiliares (module Data.Char)where
+module Auxiliares (module Data.Char, enteroBinario, reversaList)where
 
 import Data.Char
 
@@ -19,7 +19,21 @@ enteroBinario 1 = [1]
 
 enteroBinario x = (x `mod` 2) :( enteroBinario (x `div` 2))
 
+{-
+FunciónA2: reversaList
+Descripción: toma una lista y devuelve
+la reversa de esa lista.
+Uso: reversaList [1, 2, 3, 4, 5] = [5, 4, 3, 2, 1]
+-}
 
+reversaList :: [a] -> [a]
 
+-- Caso Base
+
+reversaList [] = []
+
+-- Caso Recursivo
+
+reversaList (x:xs) = (reversaList xs) ++ [x] 
 
 

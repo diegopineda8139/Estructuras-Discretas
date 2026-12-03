@@ -24,5 +24,4 @@ Uso: decimalbinario 10 = [1 , 0 , 1 , 0]
 
 decimalBinario :: Int -> [Int]
 
--- Caso Base
-
+decimalBinario x = reversaList (enteroBinario x)
