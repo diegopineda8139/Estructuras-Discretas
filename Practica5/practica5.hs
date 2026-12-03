@@ -42,3 +42,18 @@ replica x 0 = []
 
 -- Caso Recursivo 
 replica x n = x :(replica x (n-1))
+
+{-
+Función4: recuperaElemento
+Descripción: Toma una lista y devuelve el elemento
+del índice especificado en la lista.
+Uso: recuperaElemento [1, 2, 3, 4] 1 = 2
+-}
+
+recuperaElemento :: [a] -> Int -> a 
+
+-- Casos Base
+recuperaElemento (x:xs) 0 = x
+
+-- Caso Recursivo
+recuperaElemento (x:xs) n =  recuperaElemento xs (n-1)
