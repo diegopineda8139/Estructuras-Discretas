@@ -1,4 +1,4 @@
-module Auxiliares (module Data.Char, enteroBinario, reversaList)where
+module Auxiliares (module Data.Char, enteroBinario, reversaList, suma, esPar, dividePar, triplica)where
 
 import Data.Char
 

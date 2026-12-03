@@ -77,8 +77,26 @@ rota (x:xs) n = rota(xs ++ [x]) (n-1)
 
 
 {-
-Función6: divide
-Descripción: divide un número entre dos
-Uso: divide 4 = 2
+Función6: extranio
+Descripción: Dado un entero positivo regresa una lista de
+elementos del mismo tipo aplicando el siguiente algoritmo:
+
+Algoritmo extranio
+Toma como entrada un entero positivo N. Si N es par, el algoritmo lo divide
+sobre dos, y si N es impar, el algoritmo lo multiplica por tres y agrega uno. El
+algoritmo repite esto, hasta que N es uno. Su tarea es simular la ejecución
+del algoritmo para un valor dado de N.
+
+Uso: extranio 13 = [13 ,40 ,20 ,10 ,5 ,16 ,8 ,4 ,2 ,1]
 -}
+
+extranio :: Int -> [Int]
+
+-- Caso Base
+extranio 1 = [1]
+
+-- Caso Recursivo
+extranio x
+        |esPar x = x : extranio (dividePar x)
+        |otherwise = x :extranio (suma 1 (triplica x))
 
