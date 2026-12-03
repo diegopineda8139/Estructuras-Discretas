@@ -1,4 +1,4 @@
-import Auxiliar
+import Auxiliares
 
 {-
 Función1: hollerBack
@@ -14,4 +14,15 @@ hollerBack [] = []
 
 -- Casos Recursivos
 hollerBack (x:xs) = (toUpper x) : (hollerBack xs)
+
+{-
+Función2: decimalBinario
+Descripción: Toma un entero en decimal y
+regresa una lista de enteros en notación binaria.
+Uso: decimalbinario 10 = [1 , 0 , 1 , 0]
+-}
+
+decimalBinario :: Int -> [Int]
+
+-- Caso Base
 
