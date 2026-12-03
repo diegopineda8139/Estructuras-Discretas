@@ -76,5 +76,9 @@ rota xs 0 = xs
 rota (x:xs) n = rota(xs ++ [x]) (n-1)
 
 
-
+{-
+Función6: divide
+Descripción: divide un número entre dos
+Uso: divide 4 = 2
+-}
 

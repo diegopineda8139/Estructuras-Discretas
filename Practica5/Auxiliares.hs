@@ -54,7 +54,7 @@ esPar x = esPar (x-2)
 
 
 {-
-FunciónA5: suma
+FunciónA4: suma
 Descripción: suma dos números eneteros positivos
 Uso: suma 2 4 = 6
 -}
@@ -82,4 +82,17 @@ dividePar 0 = 0
 -- Caso Recursivo
 dividePar x = suma 1 (dividePar (x-2))
 
+{-
+FunciónA6: triplica
+Descripción: multiplica por tres un número positivo
+Uso: triplica 3 = 9
+-}
+
+triplica :: Int -> Int
+
+-- Caso Base
+triplica 0 = 0
+
+-- Caso Recursivo
+triplica x = suma 3 (triplica (x-1))
 
