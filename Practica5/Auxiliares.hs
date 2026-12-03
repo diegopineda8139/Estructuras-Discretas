@@ -45,9 +45,41 @@ Uso: esPar 2 = True
 
 esPar :: Int -> Bool
 
--- Caso Base
+-- Casos Base
 esPar 0 = True
 esPar 1 = False
 
 -- Caso Recursivo
 esPar x = esPar (x-2)
+
+
+{-
+FunciónA5: suma
+Descripción: suma dos números eneteros positivos
+Uso: suma 2 4 = 6
+-}
+
+suma :: Int -> Int -> Int
+
+-- Caso Base
+suma x 0 = x
+
+-- Caso Recursivo
+suma x y = suma (x+1) (y-1)
+
+
+{-
+FunciónA5: dividePar
+Descripción: divide un número par entre dos
+Uso: dividePar 4 = 2
+-}
+
+dividePar :: Int -> Int
+
+-- Caso Base
+dividePar 0 = 0
+
+-- Caso Recursivo
+dividePar x = suma 1 (dividePar (x-2))
+
+
