@@ -1,4 +1,10 @@
-module Auxiliares (menorQ, devolverMenor)where 
+module Auxiliares (Arbol (..), Recorrido (..), menorQ, devolverMenor)where 
+
+-- Tipo de dato
+
+data Arbol a = Vacio | AB a (Arbol a) (Arbol a) deriving (Eq, Ord, Show)
+
+data Recorrido = InOrden | PostOrden | PreOrden deriving (Eq, Show)
 
 {- FunciónA1: menorQ
 Descripción: Detecta si un número positivo es menor
@@ -29,3 +35,31 @@ devolverMenor x y =
     if menorQ x y
     then x
     else y
+
+{- FunciónA3: devolverMayor
+Descripción: Devuelve el número más grande de
+dos números positivos
+Uso: devolverMayor 3 4 = 4
+-}
+
+devolverMayor :: Float -> Float -> Float
+
+devolverMayor x y =
+    if menorQ x y
+    then y
+    else x
+
+
+{- FunciónA4: altura
+Descripción: Determina la altura de un árbol binario
+Uso: altura (AB 4 (AB 6 (AB 3 Vacio Vacio) (AB 5 Vacio Vacio)) (AB 7 (AB 9 Vacio Vacio) (AB 2 Vacio Vacio)))
+= 3
+-}
+
+altura :: Arbol a -> Float
+
+-- Caso Base
+altura (Vacio) = 0
+
+-- Caso Recursivo
+altura (AB _ i d) = 1 + devolverMayor (altura i) (altura d)

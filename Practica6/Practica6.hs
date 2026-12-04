@@ -1,11 +1,5 @@
 import Auxiliares
 
--- Tipo de dato
-
-data Arbol a = Vacio | AB a (Arbol a) (Arbol a) deriving (Eq, Ord, Show)
-
-data Recorrido = InOrden | PostOrden | PreOrden deriving (Eq, Show)
-
 {-Función 1: nVacios
 Descripción: Devuelve el total de nodos vacíos en un árbol.
 Uso: nVacios (( AB 4 ( Vacio ) ( AB 3 Vacio Vacio ) ) ) = 3
@@ -52,14 +46,20 @@ minimo (AB x Vacio d) = devolverMenor x (minimo d)
 minimo (AB x i d) = devolverMenor x (devolverMenor (minimo i) (minimo d))
 
 
-{-Función: recorrido
+{-Función 4: recorrido
 Descripción: Devuelve una lista con los elementos
 de un árbol de acuerdo con alguno de los tres recorridos:
 • InOrden
 • PreOrden
 • PostOrden
-Uso: recorrido ( AB 4 Vacio ( AB 3 Vacio ( AB 5 Vacio Vacio ) ) ) InOrden
+Uso 1: recorrido ( AB 4 Vacio ( AB 3 Vacio ( AB 5 Vacio Vacio ) ) ) InOrden
 = [4 ,3 ,5]
+
+Uso 2: recorrido ( AB 4 (AB 2 Vacio Vacio ) ( AB 3 Vacio ( AB 5 Vacio Vacio ) ) ) PreOrden
+= [4,2,3,5]
+
+Uso 3: recorrido ( AB 4 Vacio ( AB 3 Vacio ( AB 5 Vacio Vacio ) ) ) PostOrden
+= [5,3,4]
 -}
 
 recorrido :: Arbol a -> Recorrido -> [a]
@@ -71,3 +71,13 @@ recorrido Vacio _ = []
 recorrido (AB x i d) InOrden = recorrido i InOrden ++ [x] ++ recorrido d InOrden
 recorrido (AB x i d) PreOrden = [x] ++ recorrido i PreOrden ++ recorrido d PreOrden
 recorrido (AB x i d) PostOrden = recorrido i PostOrden ++ recorrido d PostOrden ++ [x]
+
+
+{-Función 5: esBalanceado
+Descripción: Verifica si un árbol está balanceado; si lo está
+regresa True, de lo contrario False.
+Uso: esBalanceado ( AB 1 ( AB 2 Vacio Vacio ) ( AB 3 Vacio Vacio ) ) 
+= True
+-}
+
+
