@@ -1,4 +1,4 @@
-module Auxiliares (Arbol (..), Recorrido (..), menorQ, devolverMenor)where 
+module Auxiliares (Arbol (..), Recorrido (..), menorQ, devolverMenor, altura, devolverMayor)where 
 
 -- Tipo de dato
 

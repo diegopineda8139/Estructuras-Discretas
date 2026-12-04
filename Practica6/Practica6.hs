@@ -80,4 +80,10 @@ Uso: esBalanceado ( AB 1 ( AB 2 Vacio Vacio ) ( AB 3 Vacio Vacio ) )
 = True
 -}
 
+esBalanceado :: Arbol a -> Bool
 
+-- Caso Base
+esBalanceado (Vacio) = True
+
+-- Caso Recursivo
+esBalanceado (AB _ i d) = altura i == altura d
