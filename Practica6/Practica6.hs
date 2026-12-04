@@ -1,3 +1,5 @@
+import Auxiliares
+
 -- Tipo de dato
 
 data Arbol a = Vacio | AB a (Arbol a) (Arbol a) deriving (Eq, Ord, Show)
@@ -31,8 +33,17 @@ refleja (Vacio) = Vacio
 refleja (AB x i d) = AB x (refleja d) (refleja i)
 
 
-{-Función 3: refleja
-Descripción: Hace que todos los subárboles izquierdos
-se vuelvan subárboles derechos y viceversa.
-Uso: refleja ( AB 4 Vacio ( AB 3 Vacio ( AB 5 Vacio Vacio ) ) ) = AB 4 ( AB 3 ( AB 5 Vacio Vacio ) Vacio ) Vacio
+{-Función 3.1: minimo
+Descripción: Devuelve el elemento mínimo de un árbol.
+Uso: minimo ( AB 9.0 ( AB 4.0 Vacio ( AB 5.0 Vacio ( AB 6.1 Vacio Vacio )) ) Vacio )
+= 4.0
 -}
+
+minimo :: Arbol a -> Float
+
+-- Caso Base
+minimo (AB a Vacio Vacio) = a
+
+
+-- Caso Recursivo
+minimo (AB x i d) = devolverMenor x (devolverMenor (minimo i) (minimo d))
