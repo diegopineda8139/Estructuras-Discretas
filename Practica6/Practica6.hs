@@ -39,11 +39,12 @@ Uso: minimo ( AB 9.0 ( AB 4.0 Vacio ( AB 5.0 Vacio ( AB 6.1 Vacio Vacio )) ) Vac
 = 4.0
 -}
 
-minimo :: Arbol a -> Float
+minimo :: Arbol Float -> Float
 
--- Caso Base
-minimo (AB a Vacio Vacio) = a
-
+-- Casos Base
+minimo (AB x Vacio Vacio) = x
+minimo (AB x i Vacio) = devolverMenor x (minimo i)
+minimo (AB x Vacio d) = devolverMenor x (minimo d)
 
 -- Caso Recursivo
 minimo (AB x i d) = devolverMenor x (devolverMenor (minimo i) (minimo d))
