@@ -86,4 +86,10 @@ esBalanceado :: Arbol a -> Bool
 esBalanceado (Vacio) = True
 
 -- Caso Recursivo
-esBalanceado (AB _ i d) = altura i == altura d
+esBalanceado (AB _ i d) = (altura i - altura d <= 1) && (altura d - altura i <= 1)
+
+
+{-Función 6:
+Descripción: 
+Uso: 
+-}
