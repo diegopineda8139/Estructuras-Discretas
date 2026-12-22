@@ -89,7 +89,18 @@ esBalanceado (Vacio) = True
 esBalanceado (AB _ i d) = (altura i - altura d <= 1) && (altura d - altura i <= 1)
 
 
-{-Función 6:
-Descripción: 
-Uso: 
+{-Función 6: listaArbol
+Descripción: Recibe una lista de elementos cualesquiera y
+regresa un árbol binario de búsqueda, no necesariamente balanceado.
+Uso: listaArbol [5 ,3 ,7 ,1 ,9] =
+AB 5 ( AB 3 ( AB 1 Vacio Vacio ) Vacio ) ( AB 7 Vacio ( AB 9 Vacio Vacio ) ) 
 -}
+
+listaArbol ::Ord a => [a] -> Arbol a
+
+-- Caso Base
+listaArbol [] = Vacio
+
+-- Caso Recursivo
+listaArbol xs = crear Vacio xs
+

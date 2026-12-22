@@ -1,4 +1,4 @@
-module Auxiliares (Arbol (..), Recorrido (..), menorQ, devolverMenor, altura, devolverMayor)where 
+module Auxiliares (Arbol (..), Recorrido (..), menorQ, devolverMenor, altura, devolverMayor, insertar, crear)where 
 
 -- Tipo de dato
 
@@ -49,7 +49,6 @@ devolverMayor x y =
     then y
     else x
 
-
 {- FunciónA4: altura
 Descripción: Determina la altura de un árbol binario
 Uso: altura (AB 4 (AB 6 (AB 3 Vacio Vacio) (AB 5 Vacio Vacio)) (AB 7 (AB 9 Vacio Vacio) (AB 2 Vacio Vacio)))
@@ -63,3 +62,36 @@ altura (Vacio) = 0
 
 -- Caso Recursivo
 altura (AB _ i d) = 1 + devolverMayor (altura i) (altura d)
+
+{- FunciónA5: insertar
+Descripción: recibe un elemento y lo inserta a un 
+árbol binario de manera que sea un árbol binario BST.
+Uso: insertar 4 (AB 7 (AB 5 Vacio Vacio) (AB 6 Vacio Vacio)) = AB 7 (AB 5 (AB 4 Vacio Vacio) Vacio) (AB 6 vacio Vacio)
+-}
+
+insertar :: Ord a => a -> Arbol a -> Arbol a
+
+-- Caso Base
+insertar y Vacio = AB y Vacio Vacio
+
+-- Caso Recursivo
+insertar y (AB x i d)
+    | y == x = AB x i d
+    | y > x = AB x i (insertar y d)
+    | y < x = AB x (insertar y i) d
+
+{- FunciónA6: crear
+Descripción: Recibe un árbol binario y una lista
+y devuelve un árbol dónde los elementos de la
+lista se agregaron de izquierda a derecha.
+Uso: crear Vacio [5, 3, 8] = AB 5 (AB 3 Vacio Vacio) (AB 8 Vacio Vacio)
+-}
+
+crear :: Ord a => Arbol a -> [a] -> Arbol a
+
+-- Caso Base
+crear t [] = t
+
+-- Caso Recursivo
+crear t (y:zs) = crear (insertar y t ) zs
+
